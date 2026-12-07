@@ -1,8 +1,14 @@
 
+
+
 import Link from "next/link";
 import ProductImageSlider from "./ProductImageSlider";
 import RatingsReviews from "./RatingReviews";
 import CustomerComments from "./CustomerComments";
+import OrderContactModal from "./OrderContactModal";
+
+
+
 type Product = {
   productId: string;
   productName: string;
@@ -24,7 +30,7 @@ async function getProduct(
   adminId: string
 ): Promise<Product | null> {
   const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
   const response = await fetch(
     `${API_URL}/products/fetch?adminId=${encodeURIComponent(adminId)}`,
@@ -60,6 +66,10 @@ export default async function ProductDetails({
 }) {
   const { productId } = await params;
   const { adminId } = await searchParams;
+ 
+
+
+
 
   if (!adminId) {
     return (
@@ -200,20 +210,12 @@ export default async function ProductDetails({
 
           {/* Order Now */}
          {/* Order Now */}
-<Link
-  href={`/customerPage/${encodeURIComponent(
-    product.productId
-  )}/order?adminId=${encodeURIComponent(adminId)}`}
-  aria-disabled={product.stock <= 0}
-  tabIndex={product.stock > 0 ? 0 : -1}
-  className={`mt-8 block w-full rounded-xl py-4 text-center font-semibold text-white shadow-md transition-all duration-200 ${
-    product.stock > 0
-      ? "bg-blue-600 hover:bg-blue-700 hover:shadow-lg active:scale-[0.98]"
-      : "pointer-events-none bg-gray-400"
-  }`}
->
-  {product.stock > 0 ? "Order Now" : "Out of Stock"}
-</Link>
+<OrderContactModal
+  productId={product.productId}
+  productName={product.productName}
+  adminId={adminId}
+  stock={product.stock}
+/>
 
 {/* More Products - Centered Below Button */}
 <div className="mt-5 flex justify-center">
