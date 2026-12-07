@@ -25,7 +25,7 @@ export default function ProductImageSlider({
     if (image.startsWith("http")) return image;
 
     const API_URL =
-      process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+      process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
     return `${API_URL}/${image
       .replace(/\\/g, "/")
